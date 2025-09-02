@@ -1,0 +1,13 @@
+<launch>
+    <!-- clear true的意思是在运行前清除参数 respawn false 节点关闭后不重启 -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen" clear_params="true">
+        <rosparam file="$(find nav_demon)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
+        <rosparam file="$(find nav_demon)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
+
+        <rosparam file="$(find nav_demon)/param/local_costmap_params.yaml" command="load" />
+        <rosparam file="$(find nav_demon)/param/global_costmap_params.yaml" command="load" />
+        
+        <rosparam file="$(find nav_demon)/param/base_local_planner_params.yaml" command="load" />
+    </node>
+
+</launch>

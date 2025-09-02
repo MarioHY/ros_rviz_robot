@@ -1,0 +1,15 @@
+<robot name="mycar" xmlns:xacro="http://wiki.ros.org/xacro">
+<!--1.属性定义-->
+<xacro:property name="pi" value="3.1415927"/>
+<xacro:property name="radius" value="0.3"/>
+
+<!--2.属性调用-->
+<fjisd name="${pi}"/>
+<fjisd name="${radius}"/>
+
+
+<!--3.算术运算-->
+<fjsgsd result="${pi/2}"/>
+<fjsgsd result="${radius * 2}"/>
+</robot>
+

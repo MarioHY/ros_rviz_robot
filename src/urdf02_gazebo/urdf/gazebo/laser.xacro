@@ -1,0 +1,45 @@
+<robot name="my_sensors" xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <!-- 雷达 -->
+  <gazebo reference="laser">
+    <sensor type="ray" name="rplidar">
+    <!-- 偏移量xyz，位姿 -->
+      <pose>0 0 0 0 0 0</pose>
+      <!-- 显示雷达射线 -->
+      <visualize>true</visualize>
+      <update_rate>5.5</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+          <!-- 雷达扫描参数 -->
+          <!-- 一圈360个点 -->
+            <samples>360</samples>
+            <!-- 分辨率,每1个射线是测距的 -->
+            <resolution>1</resolution>
+            <!-- 雷达的采样范围 -->
+            <!-- 左转三个弧度，右转3个弧度是扫描范围 -->
+            <min_angle>-3</min_angle>
+            <max_angle>3</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.10</min>
+          <max>30.0</max>
+          <!-- 精准度到0.01 -->
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_rplidar" filename="libgazebo_ros_laser.so">
+      <!-- 话题名 -->
+        <topicName>/scan</topicName>
+        <frameName>laser</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

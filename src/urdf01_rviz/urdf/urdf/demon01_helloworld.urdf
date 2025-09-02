@@ -1,0 +1,10 @@
+<robot name="mycar">
+    <link name="base_link">
+        <visual>
+            <geometry>
+            <!--长宽高（米）-->
+                <box size="0.5 0.2 0.1" />
+            </geometry>
+        </visual>
+    </link>
+</robot>

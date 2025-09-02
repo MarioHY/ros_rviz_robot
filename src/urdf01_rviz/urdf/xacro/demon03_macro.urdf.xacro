@@ -1,0 +1,8 @@
+<robot name="mycar" xmlns:xacro="http://wiki.ros.org/xacro">
+    <!-- 1.宏的定义--><!--类似与函数-->
+    <xacro:macro name="getsum" params="num1 num2">
+        <result value="${num1+num2}"/>
+    </xacro:macro>
+    <!--2.宏的调用-->
+    <xacro:getsum num1="1" num2="5"/>
+</robot>

@@ -1,0 +1,6 @@
+<launch>
+    <!-- 设置地图的配置文件 -->
+    <arg name="filename" value="$(find nav_demon)/map/nav_new" />
+    <!-- 运行地图服务器，并且加载设置的地图-->
+    <node name="map_save" pkg="map_server" type="map_saver" args="-f $(arg filename)"/>
+</launch>

@@ -1,0 +1,95 @@
+<robot name="mycar" xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:property name = "footprint_radius" value="0.001"/>
+    <!--1.添加base_footprint-->
+    <link name="base_footprint">
+        <visual>
+            <geometry>
+                <sphere radius="${footprint_radius}"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <!--属性-->
+    <xacro:property name="base_radius" value="0.1"/>
+    <xacro:property name="base_length" value="0.08"/>
+    <xacro:property name="lidi" value="0.015"/>
+    <xacro:property name="base_joint_z" value="${base_length/2 + lidi}"/>
+
+     <!--2.添加底盘-->
+    <!--
+        形状：圆柱
+        半径：0.1
+        高度：0.08
+        离地距离：0.015m
+    -->
+    <!--2.1.link-->
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.1" length="0.08" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="baselink_color">
+                <color rgba="1.0 0.5 0.2 0.5"/>
+            </material>
+        </visual>
+    </link> 
+
+    <!--  2.2.joint-->
+    <joint name="link2footprint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <!--关节z上的设置= 车体高度/2+ 加离地高度-->
+        <origin xyz="0 0 0.055" rqy="0 0 0"/>
+
+    </joint>
+
+
+    <!-- 3.添加驱动轮 -->
+    <!-- 
+        形状：圆柱
+        半径：0.0325
+        长度:0.015
+        -->
+    <!--属性-->
+    <xacro:property name="wheel_radius" value="0.0325"/>
+    <xacro:property name="wheel_length" value="0.015"/>
+    <xacro:property name="pi" value="3.1415927"/>
+    <xacro:property name="wheel_joint_z" value="${(base_length / 2 + lidi - wheel_radius)*(-1)}"/>
+    <!--
+        wheel_name:left 或 right
+        flag：1或-1
+    -->
+    <xacro:macro name="wheel_func" param="wheel_name flag">
+        <!--3.1.link-->
+        <link name="${wheel_name}_wheel">
+            <visual>
+                <geometry>
+                    <cylinder radius="${wheel_radius}" length="${wheel_length}" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
+                <material name="wheel_color">
+                    <color rgba="0 0 0 0.3"/>
+                </material>s
+            </visual>
+        </link> 
+        <!--  3.2.joint-->
+        <joint name="${wheel_name}2link" type="continuous">
+            <parent link="base_link"/>
+            <child link="${wheel_name}_wheel"/>
+            <!--
+                关节偏移点
+                x= 无偏移
+                y= 车体半径
+                z= 车体高度/2+离地间距-车轮半径
+            -->
+            <origin xyz="0 ${0.1 * flag} ${wheel_joint_z}" rqy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+        </joint>
+    </xacro:macro>
+
+    <!--调用之间封装的Xacro（类似函数）-->
+    <xacro:wheel_func wheel_name="left" flag="1"/>
+    <xacro:wheel_func wheel_name="right" flag="-1"/>
+</robot>
